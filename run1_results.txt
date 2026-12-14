@@ -1,0 +1,80 @@
+Device: cuda
+GPU: NVIDIA GeForce RTX 4080
+Settings: epochs=30, lr=0.001, batch=128, class_weights=False, seed=42
+
+=== BASELINE: always predict 'melanocytic nevi' ===
+Test accuracy: 0.669
+                                                 precision    recall  f1-score   support
+
+actinic keratoses and intraepithelial carcinoma      0.000     0.000     0.000        66
+                           basal cell carcinoma      0.000     0.000     0.000       103
+                  benign keratosis-like lesions      0.000     0.000     0.000       220
+                                 dermatofibroma      0.000     0.000     0.000        23
+                                       melanoma      0.000     0.000     0.000       223
+                               melanocytic nevi      0.669     1.000     0.802      1341
+                               vascular lesions      0.000     0.000     0.000        29
+
+                                       accuracy                          0.669      2005
+                                      macro avg      0.096     0.143     0.115      2005
+                                   weighted avg      0.447     0.669     0.536      2005
+
+
+=== TRAINING (best epoch picked by validation macro AUC) ===
+Epoch  1 | train loss 0.9281 | val acc 0.720 | val AUC 0.890  <- best so far
+Epoch  2 | train loss 0.7604 | val acc 0.717 | val AUC 0.910  <- best so far
+Epoch  3 | train loss 0.7055 | val acc 0.739 | val AUC 0.918  <- best so far
+Epoch  4 | train loss 0.6813 | val acc 0.758 | val AUC 0.923  <- best so far
+Epoch  5 | train loss 0.6606 | val acc 0.730 | val AUC 0.929  <- best so far
+Epoch  6 | train loss 0.6204 | val acc 0.756 | val AUC 0.928
+Epoch  7 | train loss 0.6038 | val acc 0.758 | val AUC 0.924
+Epoch  8 | train loss 0.5867 | val acc 0.762 | val AUC 0.927
+Epoch  9 | train loss 0.5615 | val acc 0.779 | val AUC 0.928
+Epoch 10 | train loss 0.5473 | val acc 0.766 | val AUC 0.928
+Epoch 11 | train loss 0.5216 | val acc 0.776 | val AUC 0.928
+Epoch 12 | train loss 0.5110 | val acc 0.751 | val AUC 0.929  <- best so far
+Epoch 13 | train loss 0.4934 | val acc 0.765 | val AUC 0.932  <- best so far
+Epoch 14 | train loss 0.4617 | val acc 0.751 | val AUC 0.931
+Epoch 15 | train loss 0.4365 | val acc 0.763 | val AUC 0.932
+Epoch 16 | train loss 0.4061 | val acc 0.793 | val AUC 0.936  <- best so far
+Epoch 17 | train loss 0.3856 | val acc 0.779 | val AUC 0.932
+Epoch 18 | train loss 0.3829 | val acc 0.771 | val AUC 0.932
+Epoch 19 | train loss 0.3510 | val acc 0.774 | val AUC 0.936  <- best so far
+Epoch 20 | train loss 0.3359 | val acc 0.755 | val AUC 0.925
+Epoch 21 | train loss 0.3268 | val acc 0.738 | val AUC 0.932
+Epoch 22 | train loss 0.2943 | val acc 0.764 | val AUC 0.932
+Epoch 23 | train loss 0.2723 | val acc 0.770 | val AUC 0.935
+Epoch 24 | train loss 0.2541 | val acc 0.759 | val AUC 0.932
+Epoch 25 | train loss 0.2352 | val acc 0.770 | val AUC 0.931
+Epoch 26 | train loss 0.2108 | val acc 0.751 | val AUC 0.930
+Epoch 27 | train loss 0.2015 | val acc 0.737 | val AUC 0.929
+Epoch 28 | train loss 0.1933 | val acc 0.768 | val AUC 0.930
+Epoch 29 | train loss 0.1863 | val acc 0.762 | val AUC 0.932
+Epoch 30 | train loss 0.1630 | val acc 0.764 | val AUC 0.935
+
+Best epoch: 19 (val AUC 0.936)
+
+=== CNN on the TEST set (used once) ===
+Test accuracy: 0.775
+Test macro AUC: 0.931
+                                                 precision    recall  f1-score   support
+
+actinic keratoses and intraepithelial carcinoma      0.554     0.470     0.508        66
+                           basal cell carcinoma      0.527     0.670     0.590       103
+                  benign keratosis-like lesions      0.605     0.473     0.531       220
+                                 dermatofibroma      0.636     0.304     0.412        23
+                                       melanoma      0.585     0.323     0.416       223
+                               melanocytic nevi      0.840     0.934     0.885      1341
+                               vascular lesions      0.810     0.586     0.680        29
+
+                                       accuracy                          0.775      2005
+                                      macro avg      0.651     0.537     0.574      2005
+                                   weighted avg      0.758     0.775     0.758      2005
+
+Confusion matrix (rows = true class, columns = predicted class):
+[[  31   14    9    0    4    8    0]
+ [   5   69    5    2    3   17    2]
+ [   9   15  104    0   10   82    0]
+ [   2    5    1    7    0    8    0]
+ [   4    5   23    1   72  118    0]
+ [   5   20   27    1   33 1253    2]
+ [   0    3    3    0    1    5   17]]
